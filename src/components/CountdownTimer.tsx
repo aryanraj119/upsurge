@@ -1,18 +1,18 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 
 export const CountdownTimer = () => {
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
     hours: 0,
     minutes: 0,
-    seconds: 0
+    seconds: 0,
   });
 
   useEffect(() => {
-    const targetDate = new Date('2026-03-15T00:00:00');
+    const targetDate = new Date("2026-12-26T00:00:00");
 
     const interval = setInterval(() => {
       const now = new Date();
@@ -25,6 +25,7 @@ export const CountdownTimer = () => {
 
       if (difference < 0) {
         clearInterval(interval);
+        setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
       } else {
         setTimeLeft({ days, hours, minutes, seconds });
       }
@@ -34,30 +35,32 @@ export const CountdownTimer = () => {
   }, []);
 
   const items = [
-    { label: 'Days', value: timeLeft.days },
-    { label: 'Hours', value: timeLeft.hours },
-    { label: 'Mins', value: timeLeft.minutes },
-    { label: 'Secs', value: timeLeft.seconds },
+    { label: "Days", value: timeLeft.days },
+    { label: "Hours", value: timeLeft.hours },
+    { label: "Mins", value: timeLeft.minutes },
+    { label: "Secs", value: timeLeft.seconds },
   ];
 
   return (
-    <div className="flex gap-4 md:gap-8 justify-center items-center">
+    <div className="flex items-center justify-center gap-4 md:gap-6">
       {items.map((item, index) => (
         <motion.div
           key={item.label}
-          initial={{ opacity: 0, scale: 0.5 }}
+          initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: index * 0.1 }}
-          className="flex flex-col items-center"
+          transition={{ delay: index * 0.08 }}
+          className="relative flex flex-col items-center"
         >
-          <div className="relative">
-            <div className="w-16 h-16 md:w-24 md:h-24 bg-black/40 backdrop-blur-sm border-2 border-gold/40 rounded-lg flex items-center justify-center ornate-frame">
-              <span className="text-2xl md:text-4xl font-bold golden-text">{item.value.toString().padStart(2, '0')}</span>
-            </div>
-            <div className="absolute -top-1 -right-1 w-3 h-3 bg-gold rounded-full shadow-[0_0_10px_#D4AF37]" />
-            <div className="absolute -bottom-1 -left-1 w-3 h-3 bg-gold rounded-full shadow-[0_0_10px_#D4AF37]" />
+          <div className="crime-panel relative flex h-16 w-16 items-center justify-center overflow-hidden border border-blood/30 md:h-24 md:w-24">
+            <div className="absolute inset-x-0 top-0 h-1 bg-caution/70" />
+            <span className="tabular-nums font-cinzel text-2xl font-black text-white md:text-4xl">
+              {String(item.value).padStart(2, "0")}
+            </span>
+            <div className="absolute inset-0 pointer-events-none crime-vignette" />
           </div>
-          <span className="text-[10px] md:text-xs font-space uppercase tracking-[0.2em] mt-2 text-white/60">{item.label}</span>
+          <span className="mt-2 text-[10px] uppercase text-white/60 font-space md:text-xs">
+            {item.label}
+          </span>
         </motion.div>
       ))}
     </div>

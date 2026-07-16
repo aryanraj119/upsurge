@@ -23,7 +23,7 @@ function Atmosphere({ radius }: { radius: number }) {
       transparent: true,
       side: THREE.BackSide,
       uniforms: {
-        glowColor: { value: new THREE.Color("#ffd700") },
+        glowColor: { value: new THREE.Color("#ff1a1a") },
         viewVector: { value: new THREE.Vector3(0, 0, 1) }
       },
       vertexShader: `
@@ -89,14 +89,12 @@ const WorkshopMarker = React.forwardRef<THREE.Group, { workshop: typeof WORKSHOP
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.8, y: 10 }}
                 onClick={(e: any) => { e.stopPropagation(); onSelect(workshop); }}
-                className="whitespace-nowrap bg-black/95 backdrop-blur-xl border border-gold/60 px-2 py-1 rounded-sm shadow-[0_0_15px_rgba(212,175,55,0.3)] pointer-events-auto cursor-pointer"
+                className="pointer-events-auto cursor-pointer whitespace-nowrap border border-blood/60 bg-black/95 px-2 py-1 rounded-sm shadow-[0_0_15px_rgba(255,0,0,0.3)] backdrop-blur-xl"
               >
-              <p className="text-[10px] font-cinzel text-gold tracking-[0.1em] font-bold">{workshop.title}</p>
-              <div className="flex items-center gap-1.5 mt-0.5 border-t border-gold/20 pt-0.5">
-                <div className="w-1 h-1 rounded-full bg-gold animate-pulse" />
-                <p className="text-[8px] font-space text-white/80 uppercase tracking-wider">{workshop.domain}</p>
-                <div className="h-1.5 w-px bg-gold/30 mx-0.5" />
-                <p className="text-[8px] font-space text-gold/60 uppercase">{workshop.duration}</p>
+              <p className="text-[10px] font-cinzel font-bold text-caution">{workshop.title}</p>
+              <div className="mt-0.5 flex items-center gap-1.5 border-t border-blood/20 pt-0.5">
+                <div className="h-1 w-1 animate-pulse rounded-full bg-blood" />
+                <p className="text-[8px] uppercase tracking-wider text-white/80 font-space">{workshop.domain}</p>
               </div>
             </motion.div>
           </Html>
@@ -128,7 +126,7 @@ function GlobeContent({ selectedId, activeFilter, onSelectWorkshop }: { selected
       bumpScale: 0.05,
       metalness: 0.1, 
       roughness: 0.8,
-      emissive: "#ffd700",
+      emissive: "#ff1a1a",
       emissiveIntensity: 0.05,
       emissiveMap: textures.map
     });
@@ -193,9 +191,9 @@ function GlobeContent({ selectedId, activeFilter, onSelectWorkshop }: { selected
 
   return (
     <>
-      <ambientLight intensity={0.6} />
-      <pointLight position={[10, 10, 10]} intensity={2} color="#ffd700" />
-      <pointLight position={[-10, -10, -10]} intensity={1} color="#4444ff" />
+      <ambientLight intensity={0.55} />
+      <pointLight position={[10, 10, 10]} intensity={2} color="#ff1a1a" />
+      <pointLight position={[-10, -10, -10]} intensity={1} color="#f5c400" />
       
       <Atmosphere radius={2} />
       
@@ -246,7 +244,7 @@ export default function InteractiveGlobe({ onWorkshopSelect, selectedId, activeF
   }, [selectedId, onWorkshopSelect]);
 
   return (
-    <div className="relative w-full h-full bg-[#000814]">
+    <div className="relative h-full w-full bg-[#030303]">
       <Canvas camera={{ position: [0, 0, 8], fov: 45 }}>
         <Suspense fallback={null}>
           <GlobeContent 
@@ -258,8 +256,8 @@ export default function InteractiveGlobe({ onWorkshopSelect, selectedId, activeF
       </Canvas>
 
       <div className="absolute top-4 left-4 pointer-events-none">
-        <div className="bg-black/60 backdrop-blur-md border border-gold/20 px-4 py-2">
-          <p className="text-gold font-cinzel text-xs tracking-widest uppercase">Global Arena</p>
+        <div className="border border-blood/20 bg-black/60 px-4 py-2 backdrop-blur-md">
+          <p className="text-xs uppercase tracking-widest text-caution font-cinzel">Event Map</p>
         </div>
       </div>
 
@@ -267,17 +265,17 @@ export default function InteractiveGlobe({ onWorkshopSelect, selectedId, activeF
         {selectedId && (
           <motion.div
             initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: 20 }}
-            className="absolute top-1/2 right-4 -translate-y-1/2 pointer-events-none"
-          >
-            <div className="bg-gold/10 backdrop-blur-xl border border-gold/50 p-4 w-48 text-right">
-              <p className="text-gold font-cinzel text-xs mb-1 uppercase">Selection</p>
-              <p className="text-white font-bold text-sm">
-                {WORKSHOPS_DATA.find(w => w.id === selectedId)?.title}
-              </p>
-            </div>
-          </motion.div>
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: 20 }}
+          className="absolute top-1/2 right-4 -translate-y-1/2 pointer-events-none"
+        >
+          <div className="w-48 border border-blood/40 bg-blood/10 p-4 text-right backdrop-blur-xl">
+            <p className="mb-1 text-xs uppercase text-caution font-cinzel">Event Locked</p>
+            <p className="text-white font-bold text-sm">
+              {WORKSHOPS_DATA.find(w => w.id === selectedId)?.title}
+            </p>
+          </div>
+        </motion.div>
         )}
       </AnimatePresence>
     </div>

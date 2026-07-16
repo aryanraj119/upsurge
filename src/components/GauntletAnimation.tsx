@@ -1,65 +1,43 @@
 "use client";
 
-import React from 'react';
-import { motion } from 'framer-motion';
+import React from "react";
+import { motion } from "framer-motion";
 
 export const GauntletAnimation = () => {
   return (
-    <div className="relative h-24 flex items-center justify-center mb-8 overflow-hidden">
+    <div className="relative mb-8 flex h-24 items-center justify-center overflow-hidden">
+      <motion.div
+        initial={{ scaleX: 0.3, opacity: 0 }}
+        whileInView={{ scaleX: 1, opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        className="relative h-20 w-full max-w-3xl"
+      >
+        <div className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-white/10" />
         <motion.div
-          initial={{ y: -100, opacity: 0, scale: 2 }}
-          whileInView={{ 
-            y: 0, 
-            opacity: 1, 
-            scale: 1,
-            rotate: [0, -10, 0]
-          }}
+          className="absolute inset-x-[10%] top-1/2 h-1 -translate-y-1/2 bg-gradient-to-r from-transparent via-caution to-transparent shadow-[0_0_18px_rgba(245,196,0,0.35)]"
+          animate={{ opacity: [0.4, 1, 0.4], scaleX: [0.85, 1, 0.85] }}
+          transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <motion.div
+          initial={{ scale: 0.7, opacity: 0 }}
+          whileInView={{ scale: 1, opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ 
-            y: { type: "spring", damping: 12, stiffness: 200, delay: 0.2 },
-            opacity: { type: "tween", duration: 0.5, delay: 0.2 },
-            scale: { type: "spring", damping: 12, stiffness: 200, delay: 0.2 },
-            rotate: { type: "tween", duration: 0.8, ease: "easeInOut", delay: 0.5 }
-          }}
-          className="relative z-10"
+          transition={{ duration: 0.5, delay: 0.15 }}
+          className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-blood/50 bg-black/80 shadow-[0_0_28px_rgba(255,0,0,0.22)]"
         >
-          <div className="relative">
-            {/* Outer Glow */}
-            <motion.div 
-              animate={{ 
-                boxShadow: ["0 0 20px rgba(212,175,55,0.3)", "0 0 40px rgba(212,175,55,0.6)", "0 0 20px rgba(212,175,55,0.3)"]
-              }}
-              transition={{ duration: 2, repeat: Infinity, type: "tween" }}
-              className="absolute inset-0 rounded-full blur-xl"
-            />
-            
-            {/* Shockwave effect on "slam" */}
-            <motion.div
-              initial={{ scale: 0, opacity: 0 }}
-              whileInView={{ 
-                scale: [0, 4],
-                opacity: [0, 0.5, 0]
-              }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.5, duration: 1, type: "tween" }}
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 border-2 border-gold rounded-full pointer-events-none"
-            />
-          </div>
+          <div className="h-8 w-8 rounded-full border border-caution/60" />
         </motion.div>
+      </motion.div>
 
-      {/* Decorative particles */}
       {[...Array(6)].map((_, i) => (
-        <motion.div
+        <motion.span
           key={i}
-          initial={{ opacity: 0, x: 0, y: 0 }}
-          whileInView={{ 
-            opacity: [0, 1, 0],
-            x: (i - 2.5) * 40,
-            y: [0, -40, 0]
-          }}
+          initial={{ opacity: 0, y: 0, x: 0 }}
+          whileInView={{ opacity: [0, 1, 0], y: [0, -26, 0], x: (i - 2.5) * 12 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.5 + i * 0.05, duration: 0.8 }}
-          className="absolute w-1 h-1 bg-gold rounded-full"
+          transition={{ delay: 0.4 + i * 0.06, duration: 0.9 }}
+          className="absolute h-1 w-1 rounded-full bg-blood shadow-[0_0_10px_rgba(255,0,0,0.45)]"
         />
       ))}
     </div>

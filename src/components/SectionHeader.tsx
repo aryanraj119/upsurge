@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Star } from 'lucide-react';
+import { Fingerprint } from 'lucide-react';
 
 interface SectionHeaderProps {
   title: string;
@@ -11,7 +11,7 @@ interface SectionHeaderProps {
 
 export const SectionHeader = ({ title, subtitle }: SectionHeaderProps) => {
   return (
-    <div className="text-center mb-16 relative">
+    <div className="relative mb-16 text-center">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -19,21 +19,21 @@ export const SectionHeader = ({ title, subtitle }: SectionHeaderProps) => {
         transition={{ duration: 0.6 }}
         className="inline-block"
       >
-        <div className="flex items-center justify-center space-x-4 mb-2">
-          <div className="h-[1px] w-12 bg-gradient-to-r from-transparent to-gold" />
-          <Star className="text-gold fill-gold h-4 w-4" />
-          <div className="h-[1px] w-12 bg-gradient-to-l from-transparent to-gold" />
+        <div className="mb-2 flex items-center justify-center space-x-4">
+          <div className="h-px w-12 bg-gradient-to-r from-transparent to-blood" />
+          <Fingerprint className="h-4 w-4 text-caution" />
+          <div className="h-px w-12 bg-gradient-to-l from-transparent to-blood" />
         </div>
-        <h2 className="text-4xl md:text-5xl font-black golden-text mb-4 tracking-tighter drop-shadow-lg">
+        <h2 className="crime-title mb-4 text-4xl font-black md:text-5xl">
           {title}
         </h2>
         {subtitle && (
-          <p className="text-white/60 font-space uppercase tracking-widest text-sm max-w-2xl mx-auto">
+          <p className="mx-auto max-w-2xl text-sm uppercase text-white/60 font-space">
             {subtitle}
           </p>
         )}
-        <div className="flex items-center justify-center space-x-4 mt-4">
-          <div className="h-[1px] w-24 bg-gradient-to-r from-transparent via-gold to-transparent" />
+        <div className="mt-4 flex items-center justify-center space-x-4">
+          <div className="h-px w-24 bg-gradient-to-r from-transparent via-blood to-transparent" />
         </div>
       </motion.div>
     </div>

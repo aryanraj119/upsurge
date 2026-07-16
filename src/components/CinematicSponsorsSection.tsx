@@ -80,10 +80,10 @@ export function CinematicSponsorsSection() {
           </div>
           
           <h2 className="text-5xl md:text-6xl font-black golden-text mb-4 tracking-tight font-cinzel">
-            The Royal Alliance
+            Intel Network
           </h2>
           <p className="text-white/50 font-space uppercase tracking-[0.3em] text-sm">
-            Our Distinguished Partners
+            Trusted contacts and field allies
           </p>
         </motion.div>
 
@@ -173,10 +173,10 @@ export function CinematicSponsorsSection() {
           transition={{ duration: 0.8, delay: 0.8 }}
         >
           <p className="text-white/30 text-sm font-space">
-            Interested in partnering with YASH 26?
+            Want to support the investigation?
           </p>
           <button className="mt-4 px-8 py-3 border border-gold/30 text-gold font-cinzel text-sm tracking-widest hover:bg-gold/10 transition-all">
-            BECOME A PARTNER
+            JOIN THE NETWORK
           </button>
         </motion.div>
       </div>
@@ -215,8 +215,8 @@ export function CinematicSponsorsSection() {
 
               <div className="relative z-10">
                 <div className="flex items-center gap-4 mb-2">
-                  <div className="px-3 py-1 text-[10px] font-space uppercase tracking-widest border border-gold/30 text-gold/80 bg-gold/5">
-                    {selectedSponsor.tier} partner
+                    <div className="px-3 py-1 text-[10px] font-space uppercase tracking-widest border border-gold/30 text-gold/80 bg-gold/5">
+                    {selectedSponsor.tier} contact
                   </div>
                   <div className="h-px flex-grow bg-gradient-to-r from-gold/30 to-transparent" />
                 </div>
@@ -244,7 +244,7 @@ export function CinematicSponsorsSection() {
                       <Award className="text-gold" size={20} />
                     </div>
                     <div>
-                      <h4 className="text-gold font-cinzel text-xs uppercase tracking-widest mb-1">Tier</h4>
+                      <h4 className="text-gold font-cinzel text-xs uppercase tracking-widest mb-1">Clearance</h4>
                       <p className="text-white/40 text-sm font-space">{selectedSponsor.tier.toUpperCase()} LEVEL</p>
                     </div>
                   </div>
@@ -252,11 +252,11 @@ export function CinematicSponsorsSection() {
 
                 <div className="flex flex-col sm:flex-row gap-4">
                   <button className="flex-1 bg-gold text-black font-cinzel py-4 text-sm tracking-widest hover:bg-gold-light transition-all flex items-center justify-center gap-2 group">
-                    VISIT WEBSITE
+                    OPEN FILE
                     <Globe size={16} className="group-hover:rotate-12 transition-transform" />
                   </button>
                   <button className="flex-1 border border-gold/30 text-gold font-cinzel py-4 text-sm tracking-widest hover:bg-gold/5 transition-all flex items-center justify-center gap-2">
-                    CONNECT
+                    REQUEST ACCESS
                     <MessageSquare size={16} />
                   </button>
                 </div>
